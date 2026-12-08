@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<meta name="theme-color" content="#02090A">
 <title>Neorth - Lock in. Burn the boats.</title>
 <meta name="claude:search" content="Neorth landing page with a working waitlist sign-up and live counter. A dark green galaxy site with a 3D orbiting planet logo, the NEO mascot guiding visitors, an interactive goal planner, the feature list and app screens in phone mockups. Fintech goal-tracking app waitlist page.">
 <meta name="description" content="Neorth turns real-life money goals - a house, a car, a trip - into milestones you hit every day. Plan with Neo, show up daily, earn Merits. Join the waitlist.">
@@ -20,7 +22,7 @@
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,'Arial Black',sans-serif;font-weight:900;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.02em}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}img{max-width:100%;display:block}
 .band{position:relative;padding:clamp(56px,8vw,110px) max(5vw,18px)}
 .in{max-width:1240px;margin:0 auto;position:relative}
 .gold{color:var(--gold)}.mint{color:var(--mint)}
@@ -326,6 +328,94 @@ footer img{width:220px}
 </footer>
 <div class="neoGuide off" aria-live="polite"><div class="say" id="guideSay">Hi! I'm Neo. Scroll with me 👋</div><button id="guideBtn" aria-label="Talk to Neo"><img src="img/neo.png" alt=""></button></div>
 
+<style>
+/* ---------- PHONE LAYOUT ---------- */
+@media(max-width:760px){
+ body{font-size:16px}
+ .band{padding:56px 20px}
+ .nav{padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+ .brand{font-size:16px;letter-spacing:.16em;gap:8px}.brand img{width:34px}
+ .nav .btn{min-height:40px;padding:0 16px;font-size:13px}
+ /* hero: words first, planet after */
+ #top{overflow:hidden;padding-top:28px!important;padding-bottom:40px}
+ .hero{gap:8px;text-align:center}
+ .hero>div:first-child{display:flex;flex-direction:column;align-items:center}
+ .tag{font-size:17px;margin-bottom:10px}
+ .hero h1{font-size:clamp(44px,13vw,60px);line-height:1}
+ .lede{font-size:16px;margin:18px auto 24px;line-height:1.6}
+ .hero .btn{width:100%;justify-content:center}
+ .hero>div:first-child>div[style]{width:100%;flex-direction:column}
+ .count{justify-content:center;text-align:left}
+ .stage{order:0;max-width:330px;margin-top:10px;margin-bottom:-30px}
+ .sat{width:52px;height:52px;margin:-26px;border-radius:17px}.sat svg{width:30px;height:30px}
+ .sat i{font-size:9px;bottom:-20px;letter-spacing:.1em}
+ .bubble{left:0;top:0;font-size:12px;max-width:170px;padding:8px 12px;text-align:left}
+ .heroNeo{width:26%;right:0;bottom:2%}
+ /* trust strip: tidy list */
+ .strip{padding:16px 20px}
+ .strip .in{flex-direction:column;gap:8px;font-size:14px;align-items:flex-start;max-width:360px}
+ .strip span{display:block;position:relative;padding-left:18px}
+ .strip span::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+ /* section heads */
+ .sec-h{margin-bottom:24px;gap:10px}
+ .sec-h h2,#merits h2{font-size:clamp(32px,9vw,40px)!important}
+ .sec-h p{font-size:15px}
+ /* journey: compact sticky picture on top, steps scroll under */
+ .jr{gap:0}
+ .vis{position:sticky;top:60px;z-index:5;height:280px;margin:0 -20px 18px;background:#02090A;border-bottom:1px solid var(--line);box-shadow:0 18px 24px #02090A;overflow:hidden}
+ .scene{transform:translateY(16px) scale(.56)}
+ .scene.on{transform:scale(.62)}
+ .scene[data-i='0'].on,.scene[data-i='8'].on{transform:scale(.78)}
+ .scene[data-s=phone]{place-items:start center;transform-origin:50% 0;transform:translateY(22px) scale(.4)}.scene[data-s=phone].on{transform:translateY(16px) scale(.4)}
+ .phone{animation:none;transform:none}
+ #neoPeek{width:70px!important;right:12px!important;bottom:8px!important}
+ .steps::before{left:19px}
+ .steps li{padding:14px 12px 14px 54px;margin-bottom:4px;border-radius:18px}
+ .steps li .n{left:2px;top:13px;width:36px;height:36px;font-size:14px}
+ .steps li h3{font-size:18px;line-height:1.2}
+ .steps li p{font-size:15px;line-height:1.55}
+ .steps li .why{font-size:13px}
+ /* planner */
+ .pl{gap:14px}
+ .panel{padding:20px;border-radius:22px}
+ .chip{min-height:40px;padding:0 14px;font-size:14px}
+ .val{font-size:22px}
+ .big{font-size:44px}
+ .sub3{gap:8px}.sub3 div{padding:10px;font-size:12px;border-radius:14px}
+ .sub3 b{font-size:15px}
+ .ms li{font-size:14px;padding:10px 12px}
+ .neosay{font-size:14px}.neosay img{width:44px}
+ /* merits */
+ .mr{gap:8px}
+ .flow div{padding:12px 14px;font-size:15px;line-height:1.45}
+ .flow b{font-size:20px;width:24px}
+ .vault{max-width:320px;margin-top:10px}
+ .vc{transform:translate(-50%,-50%) scale(.72)}
+ .mk{width:84px;margin:-34px -42px;font-size:9px;letter-spacing:.08em}
+ .mk div{width:52px;height:52px;border-radius:16px;margin-bottom:6px}.mk svg{width:30px;height:30px}
+ /* join */
+ .join{gap:24px;text-align:center}
+ .join>div:first-child img{margin:0 auto 10px;width:96px!important}
+ .join h2{font-size:clamp(32px,9vw,40px)!important}
+ .join .lede{margin:14px auto 0}
+ .bigCount{font-size:64px;margin-top:18px}
+ .form{text-align:left;padding:22px;border-radius:24px}
+ .form h3{font-size:24px}
+ .form input,.form select{font-size:16px;min-height:50px}
+ /* faq */
+ details{padding:0 16px;border-radius:16px}
+ summary{font-size:15px;min-height:56px;gap:12px;line-height:1.3;padding:8px 0}
+ details p{font-size:15px}
+ /* footer */
+ footer{padding:40px 20px 110px;text-align:center}
+ footer .in{flex-direction:column;gap:18px}
+ footer img{width:170px}
+ footer .btn{width:100%;justify-content:center}
+ .neoGuide{display:none}
+ .neoGuide button,.neoGuide img{width:56px;height:auto}
+}
+@media(max-width:360px){.hero h1{font-size:40px}.big{font-size:38px}.sub3 b{font-size:13px}.nav .btn{padding:0 12px}}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -346,7 +436,7 @@ ticket:'<path d="M20 60 H180 V88 Q164 100 180 112 V140 H20 V112 Q36 100 20 88Z"/
 boat:'<path d="M20 120 H180 L156 168 H44Z"/><path d="M100 120 V30 L150 96 H100"/><path d="M70 60 Q78 40 70 24 M130 30 Q140 14 132 4" fill="none"/>',
 tag:'<path d="M30 30 H100 L176 106 L106 176 L30 100Z"/><circle cx="64" cy="64" r="12"/>'};
 const svg=k=>`<svg viewBox="0 0 200 200" aria-hidden="true">${SV[k]}</svg>`;
-const IMG={home:'img/home.jpg',roadmap:'img/roadmap.jpg',ritual:'img/ritual.jpg',neo:'img/neo-chat.jpg',community:'img/community.jpg',rewards:'img/rewards.jpg',plans:'img/plans.jpg',goal:'img/goal.jpg'};
+const IMG={home:'img/home.jpg',roadmap:'img/roadmap.jpg',ritual:'img/ritual.jpg',neochat:'img/neo-chat.jpg',community:'img/community.jpg',rewards:'img/rewards.jpg',plans:'img/plans.jpg',goal:'img/goal.jpg'};
 
 const COIN3D=(s=150)=>{let h='';for(let k=0;k<18;k++)h+=`<div class="cl" style="transform:translateZ(${k*1.6-14}px)"></div>`;return `<div class="coin3d" style="--s:${s}px">${h}<div class="cf" style="transform:translateZ(14px)">★</div><div class="cf" style="transform:rotateY(180deg) translateZ(14px)">★</div></div>`};
 /* hero satellites */
@@ -395,7 +485,7 @@ function setStep(i){if(i===cur)return;cur=i;const s=ST[i];lis.forEach((l,j)=>l.c
  if(s[3]==='path'){const p=document.getElementById('pp'),L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L;requestAnimationFrame(()=>{p.style.transition='stroke-dashoffset 1.6s ease';p.style.strokeDashoffset=0})}}
 lis.forEach(l=>{const go=()=>{auto=false;setStep(+l.dataset.i)};l.addEventListener('click',go);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 setStep(0);
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&auto)setStep(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});lis.forEach(l=>io.observe(l));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&auto)setStep(+e.target.dataset.i)})},{rootMargin:innerWidth<760?'-58% 0px -30% 0px':'-45% 0px -45% 0px'});lis.forEach(l=>io.observe(l));
 const ringEls=[...vis.querySelectorAll('.ring3')];
 
 /* planner */
@@ -468,11 +558,11 @@ function frame(t){t/=1000;
  const sy=scrollY*devicePixelRatio;
  for(const s of stars){const y=((s.y-sy*s.z*.3)%H+H)%H,x=s.x+mx*30*s.z*devicePixelRatio;cx.globalAlpha=.25+.6*Math.abs(Math.sin(t*.8+s.p))*s.z;cx.fillStyle=s.z>.85?'#F5C04B':'#dffff0';cx.beginPath();cx.arc(x,y,(.4+s.z*1.4)*devicePixelRatio,0,7);cx.fill()}
  cx.globalAlpha=1;
- const st=$('#stage').getBoundingClientRect(),R=st.width*.5;
- satEls.forEach((el,i)=>{const a=t*.45+i/satEls.length*6.283,x=Math.cos(a)*R*.92,y=Math.sin(a)*R*.36,z=Math.sin(a);el.style.transform=`translate(${x}px,${y}px) scale(${.75+.3*(z+1)/2})`;el.style.zIndex=z>0?5:1;el.style.opacity=.55+.45*(z+1)/2});
- $('#stage').style.transform=`rotateY(${mx*8}deg) rotateX(${-my*6}deg)`;
- ringEls.forEach(rg=>{const its=[...rg.children];its.forEach((el,k)=>{const a=t*.5+k/its.length*6.283,z=Math.cos(a);el.style.transform=`translate(${Math.sin(a)*140}px,${-z*20}px) scale(${.7+.45*(z+1)/2})`;el.style.zIndex=Math.round(z*10)+10;el.style.opacity=.45+.55*(z+1)/2})});
- const vr=$('#vault').getBoundingClientRect().width*.4;mkEls.forEach((el,i)=>{const a=-t*.35+i/mkEls.length*6.283;el.style.transform=`translate(${Math.cos(a)*vr}px,${Math.sin(a)*vr}px)`});
+ const st=$('#stage').getBoundingClientRect(),R=st.width*.5,ph=innerWidth<760,rx=ph?.74:.92,ry=ph?.32:.36;
+ satEls.forEach((el,i)=>{const a=t*.45+i/satEls.length*6.283,x=Math.cos(a)*R*rx,y=Math.sin(a)*R*ry,z=Math.sin(a);el.style.transform=`translate(${x}px,${y}px) scale(${.75+.3*(z+1)/2})`;el.style.zIndex=z>0?5:1;el.style.opacity=.55+.45*(z+1)/2});
+ if(innerWidth>=760)$('#stage').style.transform=`rotateY(${mx*8}deg) rotateX(${-my*6}deg)`;
+ ringEls.forEach(rg=>{const its=[...rg.children];its.forEach((el,k)=>{const a=t*.5+k/its.length*6.283,z=Math.cos(a);el.style.transform=`translate(${Math.sin(a)*(innerWidth<760?118:140)}px,${-z*20}px) scale(${.7+.45*(z+1)/2})`;el.style.zIndex=Math.round(z*10)+10;el.style.opacity=.45+.55*(z+1)/2})});
+ const vr=$('#vault').getBoundingClientRect().width*(innerWidth<760?.36:.4);mkEls.forEach((el,i)=>{const a=-t*.35+i/mkEls.length*6.283;el.style.transform=`translate(${Math.cos(a)*vr}px,${Math.sin(a)*vr}px)`});
  if(!reduce)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
